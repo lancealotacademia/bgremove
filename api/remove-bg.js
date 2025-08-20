@@ -7,7 +7,12 @@ export default async function handler(req, res) {
   }
 
   try {
-    const { imageBase64 } = req.body;
+    // ✅ Explicitly parse body (Vercel doesn't auto-parse JSON)
+    let body = "";
+    for await (const chunk of req) {
+      body += chunk;
+    }
+    const { imageBase64 } = JSON.parse(body);
 
     if (!imageBase64) {
       return res.status(400).json({ error: "No image provided" });
@@ -27,8 +32,8 @@ export default async function handler(req, res) {
     });
 
     if (!response.ok) {
-      const err = await response.text();
-      throw new Error(err);
+      const errText = await response.text();
+      throw new Error(errText);
     }
 
     const arrayBuffer = await response.arrayBuffer();
