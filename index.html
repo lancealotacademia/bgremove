@@ -1,0 +1,26 @@
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BG Remover</title>
+  
+  <!-- Bootstrap CSS (using CDN for simplicity) -->
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="bootstrap.min.css">
+</head>
+
+<body class="container text-center mt-5">
+
+  <h1>Background Remover</h1>
+  <p>Upload an image to remove the background</p>
+
+  <input type="file" id="upload" accept="image/*" class="form-control mb-3">
+  <button onclick="handleUpload()" class="btn btn-primary">Remove Background</button>
+
+  <div class="mt-4">
+    <h3>Result:</h3>
+    <img id="output" style="max-width: 100%; border: 1px solid #ddd; padding: 10px;">
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
